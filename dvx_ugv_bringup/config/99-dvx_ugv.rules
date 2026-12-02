@@ -1,0 +1,2 @@
+
+KERNEL=="ttyAMA0", SYMLINK+="dvx_ugv_arduino", MODE="0660", GROUP="dialout"
