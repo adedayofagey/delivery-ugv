@@ -57,6 +57,14 @@ def lidar(context, nano_device):
     if LaunchConfiguration('lidar').perform(context).lower() not in ('true', '1'):
         return []
     port = LaunchConfiguration('lidar_port').perform(context)
+    if port == 'auto':
+        # the udev name if the rule is installed, else the first USB serial port that isn't the Nano's
+        nano = os.path.realpath(nano_device)
+        found = [p for p in ['/dev/dvx_ugv_lidar'] + sorted(glob.glob('/dev/ttyUSB*'))
+                 if os.path.exists(p) and os.path.realpath(p) != nano]
+        if not found:
+            return [LogInfo(msg='Lidar: no USB serial port besides the Nano\'s, no /scan. Is the lidar plugged in?')]
+        port = found[0]
     if not os.path.exists(port):
         return [LogInfo(msg=f'Lidar: {port} not found, no /scan. Install 99-dvx_ugv.rules, or give lidar_port:=...')]
     if os.path.realpath(port) == os.path.realpath(nano_device):
@@ -75,7 +83,8 @@ def generate_launch_description():
         DeclareLaunchArgument('device', default_value='auto',
                               description='Serial device of the Nano, or auto (Pi UART first, then USB)'),
         DeclareLaunchArgument('lidar', default_value='true', description='Start the Camsense X1 lidar (/scan)'),
-        DeclareLaunchArgument('lidar_port', default_value='/dev/dvx_ugv_lidar',
-                              description='Serial device of the lidar (udev rule in config/99-dvx_ugv.rules)'),
+        DeclareLaunchArgument('lidar_port', default_value='auto',
+                              description='Serial device of the lidar, or auto (/dev/dvx_ugv_lidar from the udev rule in '
+                                          'config/99-dvx_ugv.rules, else the first /dev/ttyUSB* that is not the Nano)'),
         OpaqueFunction(function=setup),
     ])
