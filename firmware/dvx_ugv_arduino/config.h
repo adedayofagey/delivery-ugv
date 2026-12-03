@@ -16,8 +16,12 @@
 #define RIGHT_ENC_CPR   825         // measured 2 Dec 2026: 825.0 (11 turns)
 #define CPR_MEASURED    1
 
-#define LEFT_MOTOR_INVERT   1       // checked 2 Dec 2026 (after rewiring to 10/6/9/5): +PWM ran backward
-#define RIGHT_MOTOR_INVERT  1
+// ---- breakaway: while a wheel is commanded but (nearly) still, drive it with at least this PWM so it starts at
+// once instead of waiting for the integral. 0 = off. Measured 3 Dec 2026 (open-loop ramp, 4 positions, both ways): 46-66.
+#define BREAKAWAY_PWM    68
+
+#define LEFT_MOTOR_INVERT   0       // 3 Dec 2026: motor leads swapped at the motors, so +PWM runs forward
+#define RIGHT_MOTOR_INVERT  0
 #define LEFT_ENC_INVERT     0
 #define RIGHT_ENC_INVERT    0
 
@@ -56,8 +60,9 @@
 
 #define ACTIVE_STOP        1
 #define ACTIVE_STOP_BELOW  0.6f
+#define BREAKAWAY_BELOW    0.4f      // rad/s: below this a commanded wheel counts as stuck
 
-#define MAX_TARGET_RAD_S  30.0f     // commands above this are clamped
+#define MAX_TARGET_RAD_S  60.0f     // commands above this are clamped; above the top speed (45 rad/s on a full battery)
 
 // Gains used only until autotune has saved measured ones in the EEPROM.
 #define DEFAULT_KP       7.5f

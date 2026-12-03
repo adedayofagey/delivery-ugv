@@ -81,6 +81,12 @@ void wheelControl(Wheel &w, WheelMode mode, int openPwm)
   } else {
     w.iTerm = iNew;
   }
+#if BREAKAWAY_PWM > 0
+  if (fabs(w.speed) < BREAKAWAY_BELOW) {
+    if (w.target > 0 && u < BREAKAWAY_PWM) u = BREAKAWAY_PWM;
+    if (w.target < 0 && u > -BREAKAWAY_PWM) u = -BREAKAWAY_PWM;
+  }
+#endif
   if (u > MAX_PWM || u < -MAX_PWM) w.sat = true;
   w.pwm = (int16_t)constrain(u, -MAX_PWM, MAX_PWM);
 }

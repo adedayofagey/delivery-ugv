@@ -57,13 +57,13 @@ Robot on a box, wheels off the ground, battery charged, for every step that turn
 - **Removed:** `dvx_gazebo/` (an empty package depending on the deleted `dvx_description`, so the workspace did not build). It remains in git history.
 - **Check:** the mass (3.1 kg in the model) is an estimate from the mesh volumes; weigh the robot. The wheel separation (0.2364 m) is from the CAD; measure it.
 - **Motors:** JGB37-520 gear motors. Their encoder counts per wheel turn depend on the gearbox, so bench measures them; autotune finds the top speed (the model's 36 rad/s is a datasheet estimate).
-- **Lidar:** RPLIDAR A2 on `lidar_link` (simulation). The model puts the frame at the mesh middle (0.344 m); the CAD README gives the scan plane at 0.348 m. A real driver (and its frame orientation) is a next step.
+- **Lidar:** RPLIDAR A2 on `lidar_link` (simulation). The model puts the frame at the mesh middle (0.344 m); the CAD README gives the scan plane at 0.348 m. On the real robot it is a Camsense X1 on USB: `real_robot.launch.py` starts `camsense_x1_ros2` (from praiseorji4/camsense_x1_ros2, built in the same workspace) with `/scan` in `lidar_link`, 6 Hz. Port: `/dev/dvx_ugv_lidar` (udev rule in `dvx_ugv_bringup/config/99-dvx_ugv.rules`), or `lidar_port:=/dev/ttyUSB0`; `lidar:=false` to skip it.
 
 ### Measured on the robot (2 Dec 2026, on a box, bench supply)
 
 | Value | Result | Where it is set |
 |---|---|---|
-| Wiring | standard pinout (D10/D6 left, D9/D5 right, encoders D2/D3 and A4/A5); both motors run reversed | `config.h`: `LEFT_MOTOR_INVERT 1`, `RIGHT_MOTOR_INVERT 1` |
+| Wiring | standard pinout (D10/D6 left, D9/D5 right, encoders D2/D3 and A4/A5); motor leads swapped at the motors on 3 Dec 2026, so no inverts | `config.h`: all `*_INVERT` 0 |
 | Counts per wheel turn | 825 both (hand turns: left 823.6, right 825.0; JGB37-520 1:18.75 gearbox) | `config.h` and the ros2_control xacro |
 | Bootloader | old (`ATmega328P (Old Bootloader)`), FTDI FT232R USB chip | Arduino IDE / arduino-cli |
 | Top speed at 11.1 V | 40.0 rad/s (left), 42.7 rad/s (right) | |
@@ -72,4 +72,27 @@ Robot on a box, wheels off the ground, battery charged, for every step that turn
 | Step tests | pass at 11.1 V (median of 3); at 10 V and 12.4 V slower settling (0.8–1.0 s) and up to 14% overshoot on big steps | `~/dvx_ugv_ws/tuning` (not in the repo) |
 | Through ROS | 0.1 / -0.1 / 0.5 m/s and 1 rad/s turns within 0.3% of v/r; 60 s run with no link errors | |
 
-Still to do: wheel radius and separation on the floor (next_steps.pdf, steps 7 and 8), and the Pi UART wiring.
+### Re-tuned on the battery (3 Dec 2026, on a box, 11.77 V)
+
+| Value | Result | Where it is set |
+|---|---|---|
+| Top speed | 45.3 rad/s (40-42 on the 11.1 V bench supply) | |
+| Target clamp | raised from 30 to 60 rad/s: at 30 the firmware cut autotune's 31.7 rad/s step short | `config.h`: `MAX_TARGET_RAD_S` |
+| Gains (in the Nano's EEPROM) | left kp 3.91 ki 21.5, FF 15 + 4.04 w + 0.03 w²; right kp 4.28 ki 19.1, FF 17 + 3.73 w + 0.028 w². Autotune PASSED (median of 3) | `mbp_tune.py show` |
+| Left/right match | within 0.3% at 4.5 to 31.7 rad/s, forward and reverse (drives straight) | |
+| Speed limit | kept at `max_wheel_speed` 28 (70% of the top speed on a part-charged battery), 0.90 m/s, 7.5 rad/s | xacro, `dvx_ugv_real_controllers.yaml` |
+
+### On the Pi (3 Dec 2026, Pi 3 A+, Ubuntu 24.04, Nano on /dev/ttyAMA0)
+
+| Check | Result |
+|---|---|
+| UART set-up | serial console removed from cmdline.txt; `enable_uart=1`, `dtoverlay=disable-bt` |
+| Build | `MAKEFLAGS=-j1 colcon build --parallel-workers 1 --cmake-args -DBUILD_TESTING=OFF` with 1 GB swap: 5 min 30 s |
+| `mbp_check.py /dev/ttyAMA0` | PASS, still and moving (0 lines lost, command latency p95 25-27 ms) |
+| ROS drive test (on a box) | 0.3 m/s for 30 s: 9.226 / 9.227 rad/s against 9.231; 1 rad/s turns within 1-2%; 0.1 m/s about 4% low (battery was sagging) |
+| Lidar | `/scan` in `lidar_link` at 6 Hz, 360 bins; orientation still to confirm against the room |
+| Breakaway kick | `BREAKAWAY_PWM` 68 (measured on a nearly flat battery, 7.4 V): re-check on a charged battery, and set 0 if low speeds judder |
+
+Power: the Pi runs from the motor battery through a buck converter and logs some under-voltage events. The battery was run down to 7.36 V (3S): check its cells before charging.
+
+Still to do: wheel radius and separation on the floor (next_steps.pdf, steps 7 and 8); lidar orientation check; low-speed re-test on a charged battery.
