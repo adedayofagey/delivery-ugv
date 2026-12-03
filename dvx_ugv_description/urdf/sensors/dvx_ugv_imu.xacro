@@ -9,7 +9,7 @@
     <visual>
       <origin xyz="0.266 0 -0.075425" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="file://$(find dvx_ugv_description)/meshes/imu_20x16_reserved.stl" scale="1 1 1"/>
+        <mesh filename="package://dvx_ugv_description/meshes/imu_20x16_reserved.stl" scale="1 1 1"/>
       </geometry>
       <material name="yellow"/>
     </visual>

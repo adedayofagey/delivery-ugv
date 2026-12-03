@@ -9,7 +9,7 @@
     <visual>
       <origin xyz="-0.035 0 -0.343725" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="file://$(find dvx_ugv_description)/meshes/rp_lidar_a2.stl" scale="1 1 1"/>
+        <mesh filename="package://dvx_ugv_description/meshes/rp_lidar_a2.stl" scale="1 1 1"/>
       </geometry>
       <material name="grey"/>
     </visual>

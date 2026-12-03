@@ -10,7 +10,7 @@
     <visual>
       <origin xyz="0.25957 0.000203 -0.0075" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="file://$(find dvx_ugv_description)/meshes/castor_wheel.stl" scale="1 1 1"/>
+        <mesh filename="package://dvx_ugv_description/meshes/castor_wheel.stl" scale="1 1 1"/>
       </geometry>
       <material name="grey"/>
     </visual>

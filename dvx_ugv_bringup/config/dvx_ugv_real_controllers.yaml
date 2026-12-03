@@ -25,10 +25,10 @@ diff_drive_controller:
     position_feedback: true    # odometry from wheel positions (encoder counts), not velocities
     cmd_vel_timeout: 0.5       # stop if /cmd_vel goes quiet (the Nano's own watchdog is 0.3 s)
 
-    # Limits from autotune (2 Dec 2026): max_wheel_speed 28.0 rad/s x 0.0325 m; angular = 0.90 / 0.1182.
-    linear.x.max_velocity: 0.90
-    linear.x.min_velocity: -0.90
+    # Indoor limits (3 Dec 2026). The motors allow up to 0.90 m/s and 7.5 rad/s (max_wheel_speed 28 rad/s).
+    linear.x.max_velocity: 0.30
+    linear.x.min_velocity: -0.30
     linear.x.max_acceleration: 0.4
-    angular.z.max_velocity: 7.5
-    angular.z.min_velocity: -7.5
+    angular.z.max_velocity: 2.0
+    angular.z.min_velocity: -2.0
     angular.z.max_acceleration: 4.0

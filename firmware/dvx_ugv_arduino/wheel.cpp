@@ -67,26 +67,25 @@ void wheelControl(Wheel &w, WheelMode mode, int openPwm)
   const float d = -w.g.kd * (w.speed - w.prevSpeed) * PID_RATE;
   const float base = ff + w.g.kp * e + d;
   // Integral separation: integrate near the target only, unless the error has stayed outside the zone
-  // longer than a normal step takes (a feed-forward that is off, e.g. a low battery): then integrate it,
-  // clipped to the zone.
+  // longer than a normal step takes (a feed-forward that is off: low battery, the robot's weight on the floor).
   const float zone = max(I_ZONE_MIN, I_ZONE_FRAC * fabs(w.target));
   const bool inZone = fabs(e) <= zone;
   if (inZone) w.outZone = 0;
   else if (w.outZone < 255) w.outZone++;
-  const float eI = inZone ? e : (w.outZone >= I_ZONE_TIMEOUT_FRAMES ? constrain(e, -zone, zone) : 0.0f);
-  const float iNew = constrain(w.iTerm + w.g.ki * eI / PID_RATE, -MAX_PWM, MAX_PWM);
+  const float eI = (inZone || w.outZone >= I_ZONE_TIMEOUT_FRAMES) ? e : 0.0f;
+  float iNew = w.iTerm + w.g.ki * eI / PID_RATE;
+#if STALL_RAMP_PWM_S > 0
+  // Stuck (load bigger than the feed-forward expects): raise the drive quickly until the wheel moves.
+  if (fabs(w.speed) < min(STALL_BELOW, 0.5f * a))
+    iNew += (w.target > 0 ? 1.0f : -1.0f) * (float)STALL_RAMP_PWM_S / PID_RATE;
+#endif
+  iNew = constrain(iNew, -MAX_PWM, MAX_PWM);
   float u = base + iNew;
   if ((u > MAX_PWM && e > 0) || (u < -MAX_PWM && e < 0)) {
     u = base + w.iTerm;
   } else {
     w.iTerm = iNew;
   }
-#if BREAKAWAY_PWM > 0
-  if (fabs(w.speed) < BREAKAWAY_BELOW) {
-    if (w.target > 0 && u < BREAKAWAY_PWM) u = BREAKAWAY_PWM;
-    if (w.target < 0 && u > -BREAKAWAY_PWM) u = -BREAKAWAY_PWM;
-  }
-#endif
   if (u > MAX_PWM || u < -MAX_PWM) w.sat = true;
   w.pwm = (int16_t)constrain(u, -MAX_PWM, MAX_PWM);
 }

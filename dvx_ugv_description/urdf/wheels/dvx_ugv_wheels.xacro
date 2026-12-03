@@ -31,7 +31,7 @@
       <visual>
         <origin xyz="0 -0.1182 -0.032536" rpy="0 0 0"/>
         <geometry>
-          <mesh filename="file://$(find dvx_ugv_description)/meshes/left_wheel.stl" scale="1 1 1"/>
+          <mesh filename="package://dvx_ugv_description/meshes/left_wheel.stl" scale="1 1 1"/>
         </geometry>
         <material name="grey_2"/>
       </visual>
@@ -43,7 +43,7 @@
       <visual>
         <origin xyz="0 0.1182 -0.032536" rpy="0 0 0"/>
         <geometry>
-          <mesh filename="file://$(find dvx_ugv_description)/meshes/right_wheel.stl" scale="1 1 1"/>
+          <mesh filename="package://dvx_ugv_description/meshes/right_wheel.stl" scale="1 1 1"/>
         </geometry>
         <material name="grey_2"/>
       </visual>
