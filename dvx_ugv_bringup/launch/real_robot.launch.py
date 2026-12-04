@@ -76,7 +76,10 @@ def lidar(context, nano_device):
     return [LogInfo(msg=f'Lidar on {port}'),
             Node(package='camsense_x1_ros2', executable='camsense_x1_node', name='camsense_x1', output='screen',
                  parameters=[os.path.join(share, 'config', 'camsense_x1.yaml'),
-                             {'port': port, 'frame_id': 'lidar_link', 'topic': 'scan'}])]
+                             {'port': port, 'frame_id': 'lidar_link', 'topic': 'scan',
+                              # Measured 4 Dec 2026: on this mount the driver's default 180 shows the room
+                              # back to front (driving forward made the rear distance shrink). 0 is right.
+                              'angle_offset_deg': 0.0}])]
 
 def generate_launch_description():
     return LaunchDescription([
