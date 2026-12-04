@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- base_footprint sits on the ground; base_link is the robot body -->
+  <!-- One mesh visual. -->
+  <xacro:macro name="base_visual" params="name mesh xyz rpy material">
+    <visual name="${name}">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry>
+        <mesh filename="package://dvx_ugv_description/meshes/${mesh}" scale="1 1 1"/>
+      </geometry>
+      <material name="${material}"/>
+    </visual>
+  </xacro:macro>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <!-- Combined inertial of every part below -->
+    <inertial>
+      <origin xyz="-0.085701 -0.000424 0.13113" rpy="0 0 0"/>
+      <mass value="2.872"/>
+      <inertia ixx="0.02747" iyy="0.04924" izz="0.04396" ixy="-0.00008704" ixz="-0.0007541" iyz="-0.00009469"/>
+    </inertial>
+    <xacro:base_visual name="deck_plate_2" mesh="deck_plate_2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="cargo_bay_front" mesh="cargo_bay_front.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_lowercabinet2" mesh="cargo_bay_lowercabinet2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_lowercabinet2_bolt" mesh="cargo_bay_lowercabinet2_bolt.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_lowercabinet" mesh="cargo_bay_lowercabinet.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_lowercabinet_bolt" mesh="cargo_bay_lowercabinet_bolt.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_uppercabinet2" mesh="cargo_bay_uppercabinet2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_uppercabinet2_bolt" mesh="cargo_bay_uppercabinet2_bolt.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_uppercabinet" mesh="cargo_bay_uppercabinet.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_uppercabinet_bolt" mesh="cargo_bay_uppercabinet_bolt.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_lowercabinet_hinge" mesh="cargo_bay_lowercabinet_hinge.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_lowercabinet_hinge2" mesh="cargo_bay_lowercabinet_hinge2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_uppercabinet_hinge2" mesh="cargo_bay_uppercabinet_hinge2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="cargo_bay_uppercabinet_hinge" mesh="cargo_bay_uppercabinet_hinge.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="tub_front" mesh="tub_front.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="black"/>
+    <xacro:base_visual name="battery2" mesh="battery2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue"/>
+    <xacro:base_visual name="battery1" mesh="battery1.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue"/>
+    <xacro:base_visual name="battery3" mesh="battery3.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue"/>
+    <xacro:base_visual name="battery5" mesh="battery5.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue"/>
+    <xacro:base_visual name="battery4" mesh="battery4.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue"/>
+    <xacro:base_visual name="battery6" mesh="battery6.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue"/>
+    <xacro:base_visual name="l298n_motor_driver" mesh="l298n_motor_driver.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="red"/>
+    <xacro:base_visual name="right_motor_bracket" mesh="right_motor_bracket.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="right_motor" mesh="right_motor.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="right_motor_encoder" mesh="right_motor_encoder.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="left_motor_bracket" mesh="left_motor_bracket.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="left_motor" mesh="left_motor.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="left_motor_encoder" mesh="left_motor_encoder.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="battery_3s_bms" mesh="battery_3s_bms.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="green"/>
+    <xacro:base_visual name="buck_5v_5a_xl4015" mesh="buck_5v_5a_xl4015.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue_2"/>
+    <xacro:base_visual name="tub_rear" mesh="tub_rear.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="black"/>
+    <xacro:base_visual name="breadboard_half_82x54" mesh="breadboard_half_82x54.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white_2"/>
+    <xacro:base_visual name="arduino_nano" mesh="arduino_nano.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="blue_2"/>
+    <xacro:base_visual name="raspberry_pi_4_model_b" mesh="raspberry_pi_4_model_b.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="green"/>
+    <xacro:base_visual name="plastic_stand" mesh="plastic_stand.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="grey"/>
+    <xacro:base_visual name="main_power_switch" mesh="main_power_switch.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="red"/>
+    <xacro:base_visual name="usb_c_charger" mesh="usb_c_charger.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="green"/>
+    <xacro:base_visual name="main_fuse_holder" mesh="main_fuse_holder.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="yellow"/>
+    <xacro:base_visual name="deck_plate_1" mesh="deck_plate_1.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="lidar_mount" mesh="lidar_mount.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="dark_grey"/>
+    <xacro:base_visual name="deck_splice_strap_front" mesh="deck_splice_strap_front.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="printed_quarter_turn_cam_lock_2" mesh="printed_quarter_turn_cam_lock_2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="printed_quarter_turn_cam_lock" mesh="printed_quarter_turn_cam_lock.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="deck_plate_3" mesh="deck_plate_3.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="cargo_bay_rear" mesh="cargo_bay_rear.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="dark_grey"/>
+    <xacro:base_visual name="deck_splice_strap_rear" mesh="deck_splice_strap_rear.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="deck_plate3_fastener2" mesh="deck_plate3_fastener2.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+    <xacro:base_visual name="deck_plate3_fastener1" mesh="deck_plate3_fastener1.stl" xyz="0 0 -0.032536" rpy="0 0 0" material="white"/>
+
+    <!-- Collision kept simple: a box around the body -->
+    <collision>
+      <origin xyz="-0.0749 0 0.196689" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.1898 0.2016 0.172"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+</robot>
