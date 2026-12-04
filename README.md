@@ -63,6 +63,23 @@ The launch loads the installed Nav2 and slam_toolbox defaults and puts `config/d
 `config/dvx_ugv_slam.yaml` on top (footprint, speeds, stamped `cmd_vel`); the merged files go to `~/.ros/`. On Nav2
 versions whose `navigation_launch.py` no longer starts a lifecycle manager (Lyrical), the launch starts one.
 
+### Delivery app (DVX Delivery)
+
+The ordering app for the demo is its own ROS 2 package, kept in its own repo:
+[nevodesigns/dvx_delivery](https://github.com/nevodesigns/dvx_delivery). Customers order
+from made-up stores on their phones and DVX delivers; the team page has STOP, the
+joystick, health lights and a button that runs `slam_nav.launch.py`. No change to the
+packages here is needed. On the laptop, next to this repo:
+
+    cd ~/dvx_ugv_ws/src && git clone https://github.com/nevodesigns/dvx_delivery.git
+    cd ~/dvx_ugv_ws && colcon build --packages-select dvx_delivery dvx_ugv_bringup dvx_ugv_description
+    source install/setup.bash
+    ~/dvx_ugv_ws/src/dvx_delivery/scripts/event.sh check    # robot data arriving?
+    ~/dvx_ugv_ws/src/dvx_delivery/scripts/event.sh start    # then open http://<laptop>:8000/team
+
+The Pi runs `real_robot.launch.py` as usual. Its settings for this robot are in
+`dvx_delivery/config/dvx_ugv.yaml`; the event steps are in that repo's README.
+
 ### Notes on this restructure
 
 - **Model:** regenerated from `dvx_ugv_v2_0_description` (the previous URDF Forge model, 73 links) into `dvx_ugv_description`: `base_footprint`, `base_link`, `left_wheel_link`, `right_wheel_link`, `caster_link`, `lidar_link`, `imu_link`. Electronics, cargo bay and deck plates are visuals on `base_link`; screws and bolts were dropped. The URDF Forge project file moved to `cad/v2.0/dvx_ugv_v2_0.forge.json`.
